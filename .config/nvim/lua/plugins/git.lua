@@ -2,7 +2,7 @@ require("gitsigns").setup({
             signcolumn = false,
             numhl = true,
             linehl = false,
-            current_line_blame = false,
+            current_line_blame = true,
             attach_to_untracked = true,
             preview_config = { border = "rounded" },
             on_attach = function(bufnr)

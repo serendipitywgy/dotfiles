@@ -97,7 +97,7 @@ local function find_colorschemes()
     return items
 end
 
-local function select_theme()
+function M.browse_all()
     Snacks.picker.pick({
         title = "Colorschemes",
         items = find_colorschemes(),
@@ -119,15 +119,6 @@ local function select_theme()
                 M.show()
             end)
         end,
-    })
-end
-
-function M.browse_all()
-    Snacks.picker.pick({
-        title = "Colorschemes",
-        items = find_colorschemes(),
-        format = "text",
-        preview = "colorscheme",
     })
 end
 
@@ -159,7 +150,7 @@ function M.set_style()
         elseif choice.action == "prev" then
             switch_theme(-1); M.show()
         elseif choice.action == "list" then
-            select_theme()
+            M.browse_all()
         elseif choice.action == "random" then
             random_theme()
         end
