@@ -38,9 +38,6 @@ local function blink_cmp2()
             preset = "super-tab",
             ['<Tab>'] = {
                 "snippet_forward",
-                function()
-                    return require("sidekick").nes_jump_or_apply()
-                end,
                 "select_and_accept",
                 "fallback",
             },

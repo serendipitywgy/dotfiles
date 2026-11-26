@@ -92,9 +92,8 @@ return {
     -- 任务管理
     { src = "https://github.com/stevearc/overseer.nvim" },
 
-    -- AI 补全 / Sidekick
+    -- AI 补全
     { src = "https://github.com/Exafunction/windsurf.vim" },
-    { src = "https://github.com/folke/sidekick.nvim" },
 
 
     -- 重命名增量预览

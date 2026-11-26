@@ -438,7 +438,6 @@ init.lua          ← 极简入口，仅做全局设置和模块加载
 | **render-markdown.nvim** | Markdown 美化渲染，懒加载于 FileType markdown |
 | **image.nvim** | Markdown 中内嵌图片渲染（kitty 后端） |
 | **windsurf.vim** | Codeium/Windsurf AI 代码补全（`<C-g>` 接受） |
-| **sidekick.nvim** | AI CLI 终端管理器（NES 多行重构建议），`<leader>aa` 切换终端，`<leader>ac` 打开 Claude |
 | **vim-tmux-navigator** | tmux 环境下 nvim 窗口与 tmux pane 无缝切换 |
 | **plenary.nvim** | Lua 工具库，部分插件的依赖 |
 

@@ -54,7 +54,6 @@ vim.pack.add(require("pack.plugins"), {
 local modules = {
     "plugins.snacks",
     "plugins.lazydev",
-    "plugins.sidekick",
     "plugins.blink",
     "plugins.conform",
     "plugins.treesitter",
