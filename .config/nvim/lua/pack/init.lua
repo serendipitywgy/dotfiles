@@ -27,7 +27,10 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end,
 })
 
+local in_rex = (vim.env.REX_BLOCK or "") ~= "" and (vim.env.TMUX or "") == ""
 local lazy_plugins = {
+    ["rex-navigator.nvim"] = not in_rex,
+    ["vim-tmux-navigator"] = in_rex,
     ["image.nvim"] = true,
     ["diagram.nvim"] = true,
     ["render-markdown.nvim"] = true,
@@ -50,6 +53,19 @@ vim.pack.add(require("pack.plugins"), {
         end
     end,
 })
+
+if in_rex then
+    -- Rex 1.x exports REX_BLOCK; this plugin still needs the owning session ID.
+    if (vim.env.REX_SESSION or "") == "" then
+        local result = vim.system({ "rex", "--timeout", "2s", "session", "inspect", vim.env.REX_BLOCK, "--json" }, { text = true }):wait(3000)
+        if result.code == 0 then
+            vim.env.REX_SESSION = vim.json.decode(result.stdout).session_id
+        else
+            vim.notify("rex-navigator: cannot resolve the current Rex session", vim.log.levels.WARN)
+        end
+    end
+    require("rex-navigator").setup({ terminal = false, wrap = false, rex_cmd = "rex" })
+end
 
 local modules = {
     "plugins.snacks",

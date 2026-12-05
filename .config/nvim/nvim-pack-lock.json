@@ -182,6 +182,10 @@
       "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
+    "rex-navigator.nvim": {
+      "rev": "6dc3f2fd3e3abe4738b3f7ba4185d3a5fb1c247f",
+      "src": "https://github.com/baggiponte/rex-navigator.nvim"
+    },
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
