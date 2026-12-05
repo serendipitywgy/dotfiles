@@ -1,0 +1,129 @@
+host_order = []
+last_host = "local"
+last_session = "session:01a243fb-0f54-7241-9c6b-b684275d5049"
+web_origins = []
+
+[[hosts]]
+id = "local"
+label = "wgy"
+endpoint = ""
+
+[interface]
+sidebar = false
+sidebar_width = 260.0
+toolbar_layout = "above"
+toolbar_behavior = "hover"
+vertical_side = "left"
+tabs_fill = false
+animation = "natural"
+quick_switcher = false
+sidebar_text_size = "medium"
+sidebar_gesture = "swipe"
+trackpad_gestures = true
+tab_icon_color = "always"
+shell_icon_theme = "default"
+tab_icons = 3
+pane_style = "comfortable"
+pane_headers = "hidden"
+minimized_corner = "bottom_right"
+active_pane_opacity = 1.0
+inactive_pane_opacity = 1.0
+highlight_active_pane = true
+highlight_color = "accent"
+highlight_opacity = 1.0
+highlight_animation = "fade"
+fade_inactive = "off"
+fade_inactive_windows = false
+focus_follows_mouse = false
+autobalance_splits = true
+activity_view = false
+activity_below_sessions = false
+
+[sidebar]
+online_only = false
+collapsed_hosts = ["local"]
+
+[sidebar.collapsed_sessions]
+
+[terminal]
+font_family = "JetBrainsMono Nerd Font"
+font_size = 11.0
+font_weight = 300
+line_height = 1.0
+padding_x = 8.0
+padding_y = 6.0
+copy_on_select = true
+key_hints = true
+smooth_scrolling = true
+smooth_resizing = true
+anchor = "top"
+recent_paths = true
+app_links = "ask"
+trusted_links = []
+padding_fill = "off"
+padding_fill_header = true
+cursor_style = "block"
+force_cursor_style = false
+cursor_blink = "normal"
+cursor_blink_ms = 600
+startup_command = ""
+prefer_generated_titles = false
+cursor_shaders = true
+cursor_shader = "comet"
+character_spacing = 0.0
+ligatures = false
+text_styles = "both"
+fallback_fonts = []
+improve_contrast = false
+theme_palette = false
+
+[terminal.selection]
+foreground = "theme"
+background = "theme"
+rounded = false
+copy_animation = true
+
+[themes]
+interface = "Catppuccin Mocha"
+terminal = "Catppuccin Mocha"
+
+[notifications]
+notice_position = "bottom_center"
+activity_in_tabs = true
+include_idle = false
+system_notifications = true
+badge = true
+sounds = false
+sound_volume = 1.0
+terminal_notifications = true
+tailscale_sign_in = true
+tailscale_approval = true
+tailscale_failures = true
+
+[notifications.working]
+tabs = true
+notify = false
+sound = false
+
+[notifications.blocked]
+tabs = true
+notify = true
+sound = true
+
+[notifications.error]
+tabs = true
+notify = true
+sound = true
+
+[notifications.done]
+tabs = true
+notify = true
+sound = true
+
+[shortcuts]
+
+[recent_paths]
+
+[applied_origins]
+
+[muted_tabs]
