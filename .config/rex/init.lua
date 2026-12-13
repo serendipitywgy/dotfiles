@@ -26,6 +26,7 @@ prefix("n", "client.tab.next")
 prefix("p", "client.tab.previous")
 for i = 1, 9 do prefix(tostring(i), "client.tab.goto", { index = i }) end
 prefix("s", "session.switch")
+prefix("t", "client.sidebar.toggle")
 prefix("w", "pane.go_to") -- Rexia's searchable picker, not tmux's window tree
 
 prefix("shift+5", "pane.split.right") -- %
