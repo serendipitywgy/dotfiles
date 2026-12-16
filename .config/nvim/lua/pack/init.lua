@@ -27,10 +27,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end,
 })
 
-local in_rex = (vim.env.REX_BLOCK or "") ~= "" and (vim.env.TMUX or "") == ""
+local in_rex = (vim.env.REX_BLOCK or "") ~= "" or (vim.env.REX_SESSION or "") ~= ""
 local lazy_plugins = {
     ["rex-navigator.nvim"] = not in_rex,
-    ["vim-tmux-navigator"] = in_rex,
     ["image.nvim"] = true,
     ["diagram.nvim"] = true,
     ["render-markdown.nvim"] = true,

@@ -24,8 +24,7 @@ return {
     { src = "https://github.com/nvim-mini/mini.ai" },
     { src = "https://github.com/nvim-mini/mini.surround" },
 
-    -- 分屏导航：统一下载，按终端环境加载。
-    "https://github.com/christoomey/vim-tmux-navigator",
+    -- 分屏导航：仅在 Rex 中加载。
     "https://github.com/baggiponte/rex-navigator.nvim",
 
     -- snacks（多功能：picker、indent、notifier 等）

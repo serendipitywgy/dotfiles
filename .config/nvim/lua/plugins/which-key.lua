@@ -43,12 +43,6 @@ local presets_desc = {
         ["i{"] = "内部花括号", ["i}"] = "内部花括号",
     },
     windows = {
-        -- ⚠️ 注意:以下 <c-w> 系列当前【实际不可用】—— tmux 的 prefix 设为 C-w
-        -- (~/.tmux.conf: set -g prefix C-w),按键 <c-w> 会被 tmux 拦截,
-        -- nvim 收不到,所以 which-key 的 <c-w> 弹窗也不会触发。
-        -- 替代方案:Ctrl+h/j/k/l(vim-tmux-navigator 切 pane/窗口)、
-        -- <leader>- / <leader>|(分屏,内部命令不受影响)。
-        -- 若日后改回 tmux prefix(如 C-b),此处描述即可生效。
         ["<c-w>"] = { group = "窗口" },
         ["<c-w>+"] = "增加高度", ["<c-w>-"] = "减少高度",
         ["<c-w><"] = "减少宽度", ["<c-w>="] = "等高宽",

@@ -74,7 +74,7 @@ init.lua
 return {
     { src = "https://github.com/folke/snacks.nvim" },
     { src = "https://github.com/saghen/blink.cmp", version = "v1.7.0" },
-    "https://github.com/christoomey/vim-tmux-navigator",
+    "https://github.com/baggiponte/rex-navigator.nvim",
 }
 ```
 
@@ -140,13 +140,13 @@ init.lua          ← 极简入口，仅做全局设置和模块加载
 |--------|------|------|
 | `j` / `k` | n/x | 视觉行移动（换行时按视觉行而非实际行） |
 | `kj` / `KJ` | i | 退出插入模式（等同 `<Esc>`） |
-| `<Esc>` | n | 清除搜索高亮 |
+| `<Esc>` | n | 清除搜索高亮和多光标，`gQ` 恢复上一次的多光标 |
 
 ### 窗口 / Buffer
 
 | 快捷键 | 模式 | 说明 |
 |--------|------|------|
-| `<C-h/j/k/l>` | n | 切换窗口（tmux 环境下透传给 vim-tmux-navigator） |
+| `<C-h/j/k/l>` | n | 在 Rex 中先切换 Neovim 窗口，到边缘后切换 Rex 窗格 |
 | `<C-Up/Down/Left/Right>` | n | 调整窗口大小 |
 | `<leader>-` | n | 横向分屏 |
 | `<leader>\|` | n | 纵向分屏 |
@@ -438,7 +438,7 @@ init.lua          ← 极简入口，仅做全局设置和模块加载
 | **render-markdown.nvim** | Markdown 美化渲染，懒加载于 FileType markdown |
 | **image.nvim** | Markdown 中内嵌图片渲染（kitty 后端） |
 | **windsurf.vim** | Codeium/Windsurf AI 代码补全（`<C-g>` 接受） |
-| **vim-tmux-navigator** | tmux 环境下 nvim 窗口与 tmux pane 无缝切换 |
+| **rex-navigator.nvim** | 在 Neovim 窗口与 Rex 窗格之间切换 |
 | **plenary.nvim** | Lua 工具库，部分插件的依赖 |
 
 ---

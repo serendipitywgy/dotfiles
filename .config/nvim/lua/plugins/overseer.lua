@@ -33,7 +33,7 @@ function M.ensure()
             max_height = 20,
             default_detail = 1,
             keymaps = {
-                -- Let vim-tmux-navigator handle these keys.
+                -- Let rex-navigator.nvim handle these keys.
                 ["<C-k>"] = false,
                 ["<C-j>"] = false,
             },

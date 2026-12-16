@@ -69,7 +69,9 @@ set_keymaps("n", { "<C-Right>" }, "<cmd>vertical resize +2<cr>", { desc = "增�
 --头文件/源文件切换
 set_keymaps({ "v", "n" }, { "<leader>ch" }, "<cmd>LspClangdSwitchSourceHeader<CR>", { silent = true })
 
---清除搜索高亮
-set_keymaps("n", { "<Esc>" }, "<cmd>nohlsearch<CR>", { silent = true })
+-- Ctrl+L 留给 Rex 导航；普通模式下 Esc 同时清除搜索高亮和额外光标。
+set_keymaps("n", { "<Esc>" },
+    "<cmd>nohlsearch<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)<CR>",
+    { silent = true, desc = "清除搜索高亮和多光标" })
 
 --snacks的快捷键 → 已迁移到 lua/plugins/snacks.lua
