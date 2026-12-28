@@ -27,7 +27,6 @@ ask "安装 JetBrains Mono 字体"    && bash "$HOME/.config/yadm/bootstrap.d/02
 ask "安装 Neovim"                 && bash "$HOME/.config/yadm/bootstrap.d/03-neovim.sh"
 ask "安装 zsh + p10k + zim"       && bash "$HOME/.config/yadm/bootstrap.d/04-zsh.sh"
 ask "安装 tmux + TPM"             && bash "$HOME/.config/yadm/bootstrap.d/05-tmux.sh"
-ask "安装 kitty"                  && bash "$HOME/.config/yadm/bootstrap.d/06-kitty.sh"
 
 echo ""
 echo "==> 配置 yadm 补全白名单（core.excludesFile，指向已同步的 .config/yadm/ignore）..."
