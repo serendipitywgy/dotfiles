@@ -3,6 +3,16 @@ local function augroup(name)
     return vim.api.nvim_create_augroup("my_" .. name, { clear = true })
 end
 
+-- 检查 agent 等外部进程写入的文件；有未保存修改时由 Neovim 提示冲突。
+vim.api.nvim_create_autocmd({ "FocusGained", "TermLeave", "CursorHold" }, {
+    group = augroup("check_external_changes"),
+    callback = vim.schedule_wrap(function()
+        if vim.fn.getcmdwintype() == "" then
+            vim.cmd.checktime()
+        end
+    end),
+})
+
 -- 全文件匹配重命名（LSP 重命名由 inc-rename.lua 接管）
 vim.keymap.set("n", "<leader>rf", function()
     local curr_word = vim.fn.expand("<cword>")

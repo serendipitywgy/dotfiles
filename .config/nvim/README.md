@@ -343,7 +343,7 @@ init.lua          ← 极简入口，仅做全局设置和模块加载
 
 | 触发事件 | 功能 |
 |----------|------|
-| `FocusGained` / `TermClose` / `TermLeave` | 自动检查文件是否被外部修改（`checktime`） |
+| `FocusGained` / `TermLeave` / `CursorHold` | 检查外部修改并自动重读没有未保存修改的缓冲区（`checktime` + `autoread`） |
 | `TextYankPost` | 复制时高亮闪烁 |
 | `VimResized` | 窗口大小变化时均匀分配分屏尺寸 |
 | `BufReadPost` | 恢复上次光标位置 |
