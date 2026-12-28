@@ -1,6 +1,4 @@
-host_order = []
-last_host = "local"
-last_session = "session:01a243fb-0f54-7241-9c6b-b684275d5049"
+remote_control = false
 web_origins = []
 
 [[hosts]]
@@ -9,25 +7,41 @@ label = "wgy"
 endpoint = ""
 
 [interface]
-sidebar = false
+language = "zh-CN"
+sidebar = true
 sidebar_width = 260.0
-toolbar_layout = "above"
-toolbar_behavior = "always"
-vertical_side = "left"
-tabs_fill = false
+sidebar_opacity = 0.8
+sidebar_edge = "bottom"
+sidebar_behavior = "always"
+sidebar_tabs = "sidebar"
+host_spaces = false
+tab_strip_behavior = "always"
+sidebar_toggle_behavior = "hover"
+reveal_distance = 24.0
+glow_distance = 96.0
+bend_under_glow = true
+aberration_under_glow = true
+toggle_edge = "left"
 animation = "natural"
+animate_status_in_background = true
+limit_background_redraws = true
 quick_switcher = false
-sidebar_text_size = "medium"
+sidebar_text_size = "small"
+sidebar_indent = 0.0
 sidebar_gesture = "swipe"
 trackpad_gestures = true
+sidebar_filter = false
 tab_icon_color = "always"
+status_style = "dots"
+status_labels = true
+tab_status = "icon"
 shell_icon_theme = "default"
 tab_icons = 3
-pane_style = "comfortable"
+pane_style = "compact"
 pane_headers = "hidden"
 minimized_corner = "bottom_right"
 active_pane_opacity = 1.0
-inactive_pane_opacity = 1.0
+inactive_pane_opacity = 0.8
 highlight_active_pane = true
 highlight_color = "accent"
 highlight_opacity = 1.0
@@ -36,25 +50,31 @@ fade_inactive = "off"
 fade_inactive_windows = false
 focus_follows_mouse = false
 autobalance_splits = true
-activity_view = false
-activity_below_sessions = false
+cycle_all_hosts = false
 
-[sidebar]
-online_only = false
-collapsed_hosts = ["local"]
+[[interface.sidebar_views]]
+view = "workspaces"
+shown = true
 
-[sidebar.collapsed_sessions]
+[[interface.sidebar_views]]
+view = "sessions"
+shown = true
+
+[[interface.sidebar_views]]
+view = "activity"
+shown = false
 
 [terminal]
 font_family = "JetBrainsMono Nerd Font"
 font_size = 11.0
 font_weight = 300
 line_height = 1.0
-padding_x = 8.0
-padding_y = 6.0
+padding_x = 1.0
+padding_y = 1.0
 copy_on_select = true
 key_hints = true
 smooth_scrolling = true
+inertial_scrolling = true
 smooth_resizing = true
 anchor = "top"
 recent_paths = true
@@ -73,6 +93,7 @@ cursor_shader = "comet"
 character_spacing = 0.0
 ligatures = false
 text_styles = "both"
+font_smoothing = "grayscale"
 fallback_fonts = []
 improve_contrast = false
 theme_palette = false
@@ -86,11 +107,12 @@ copy_animation = true
 [themes]
 interface = "Catppuccin Mocha"
 terminal = "Catppuccin Mocha"
+interface_by_mode = false
+terminal_by_mode = false
 
 [notifications]
 notice_position = "bottom_center"
 activity_in_tabs = true
-include_idle = false
 system_notifications = true
 badge = true
 sounds = false
@@ -99,6 +121,7 @@ terminal_notifications = true
 tailscale_sign_in = true
 tailscale_approval = true
 tailscale_failures = true
+update_checks = true
 
 [notifications.working]
 tabs = true
@@ -121,9 +144,8 @@ notify = true
 sound = true
 
 [shortcuts]
-
-[recent_paths]
-
-[applied_origins]
-
-[muted_tabs]
+"pane.focus.down" = ["ctrl+j"]
+"pane.focus.left" = ["ctrl+h"]
+"pane.focus.right" = ["ctrl+l"]
+"pane.focus.up" = ["ctrl+k"]
+"pane.split.auto" = ["ctrl+i"]

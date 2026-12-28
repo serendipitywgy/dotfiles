@@ -1,45 +1,43 @@
--- Local Rexia trial: mirror the navigation keys in ~/.tmux.conf.
--- Rexia 0.1.1: do not depend on client_actions (queued pane.send_key).
--- Returning false from client.key delivers the original key directly to the PTY.
--- In Neovim rex-navigator.nvim then handles local windows and edge handoff.
-local function navigator(key, direction)
-  rex.bind("ctrl+" .. key, function(ctx)
-    local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
-    local name = proc and proc.foreground and proc.foreground.name
-    if type(name) ~= "string" or name == "" then return false end
-    name = name:lower()
-    if name:find("vim", 1, true) or name:match("view$") or name == "vi" or name:find("fzf", 1, true) or name:match("^tmux") then
-      return false
-    end
-    return rex.call("session.focus_direction", { session_id = ctx.session_id, direction = direction, wrap = false }) ~= nil
-  end)
-end
-for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do navigator(key, direction) end
-local function prefix(key, action, args)
-  if args then rex.bind("ctrl+w>" .. key, action, args)
-  else rex.bind("ctrl+w>" .. key, action) end
-end
+-- Ctrl+W prefix. Keep Rexia's regular shortcuts and Ctrl+H/J/K/L/I.
+local prefix = "ctrl+w>"
 
-prefix("ctrl+w", "pane.send_key", { key = "ctrl+w" })
-prefix("c", "client.tab.new")
-prefix("n", "client.tab.next")
-prefix("p", "client.tab.previous")
-for i = 1, 9 do prefix(tostring(i), "client.tab.goto", { index = i }) end
-prefix("s", "session.switch")
-prefix("t", "client.sidebar.toggle")
-prefix("w", "pane.go_to") -- Rexia's searchable picker, not tmux's window tree
+-- Panes
+rex.bind(prefix .. "v", "pane.split.right")
+rex.bind(prefix .. "s", "pane.split.down")
+rex.bind(prefix .. "z", "pane.zoom")
+rex.bind(prefix .. "=", "pane.balance")
+rex.bind(prefix .. "x", "pane.close")
+rex.bind(prefix .. "f", "pane.float")
+rex.bind(prefix .. "shift+f", "pane.new_floating")
+rex.bind(prefix .. "shift+b", "pane.move_to_new_tab")
+rex.bind(prefix .. "r", "pane.rename")
+rex.bind(prefix .. "o", "pane.focus_next")
+rex.bind(prefix .. "shift+h", "pane.move.left")
+rex.bind(prefix .. "shift+j", "pane.move.down")
+rex.bind(prefix .. "shift+k", "pane.move.up")
+rex.bind(prefix .. "shift+l", "pane.move.right")
 
-prefix("shift+5", "pane.split.right") -- %
-prefix("shift+'", "pane.split.down")  -- "
-prefix("i", "pane.split.auto")
-prefix("o", "pane.focus_next")
-prefix("z", "pane.zoom")
-prefix("shift+b", "pane.move_to_new_tab")
-prefix("[", "pane.copy_mode.enter")
-prefix("r", "client.config.reload")
-for _, direction in ipairs({ "left", "right", "up", "down" }) do
-  prefix(direction, "pane.focus." .. direction)
-  rex.bind("shift+" .. direction, "pane.resize", { direction = direction, amount = 5 })
-end
-rex.bind("alt+shift+left", "client.tab.move.backward")
-rex.bind("alt+shift+right", "client.tab.move.forward")
+-- Tabs and sessions
+rex.bind(prefix .. "c", "client.tab.new")
+rex.bind(prefix .. "n", "client.tab.next")
+rex.bind(prefix .. "p", "client.tab.previous")
+rex.bind(prefix .. ",", "client.tab.rename")
+rex.bind(prefix .. "m", "client.tab.mute")
+rex.bind(prefix .. "w", "pane.go_to")
+rex.bind(prefix .. "shift+s", "session.new")
+rex.bind(prefix .. "a", "session.switch")
+rex.bind(prefix .. "shift+4", "session.rename")
+
+-- Activity, search and tools
+rex.bind(prefix .. "shift+a", "pane.view_activity")
+rex.bind(prefix .. "/", "client.find.open")
+rex.bind(prefix .. "b", "pane.copy_mode.enter")
+rex.bind(prefix .. "i", "pane.insert_path")
+rex.bind(prefix .. "g", "pane.go_to_directory")
+rex.bind(prefix .. "h", "client.sidebar.toggle")
+rex.bind(prefix .. "shift+;", "client.palette.toggle")
+rex.bind(prefix .. "shift+/", "client.shortcuts.edit")
+
+-- Send a literal Ctrl+W, or cancel without sending Esc to the application.
+rex.bind(prefix .. "ctrl+w", "pane.send_key", { key = "ctrl+w" })
+rex.bind(prefix .. "esc", "client.mode.exit")
