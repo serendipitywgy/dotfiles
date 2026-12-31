@@ -167,3 +167,15 @@ export EDITOR=nvim
 
 # Added by git-ai installer on Sat Aug 15 04:24:30 PM CST 2026
 export PATH="/home/aoi/.git-ai/bin:$PATH"
+
+# Recover Rexia panels after a terminal application exits unexpectedly.
+if [[ -o interactive && -n $REX_BLOCK && -n $TTY ]]; then
+    source "$HOME/.config/zsh/rexia-recovery.zsh"
+fi
+
+# OMP source links target the Neovim in this Rex tab.
+if [[ $REX_BLOCK == block:* ]]; then
+    omp() {
+        PI_LINK_SCHEME=rex-nvim PI_LINK_HOST="${REX_BLOCK#block:}" command omp "$@"
+    }
+fi
